@@ -5,8 +5,10 @@ import Header from './components/Header';
 import Products from './components/product';
 import BannerSlider from './components/BannerSlider';
 import Cart from './components/Cart';
+import Login from './components/Login';
+import Footer from './components/Footer';
+
 import { CartProvider } from './components/CartContext';
-import Footer from "./components/Footer";
 
 function App() {
   return (
@@ -27,6 +29,8 @@ function App() {
           />
 
           <Route path="/cart" element={<Cart />} />
+
+          <Route path="/login" element={<Login />} />
         </Routes>
       </BrowserRouter>
     </CartProvider>

@@ -14,9 +14,9 @@ import MenuIcon from '@mui/icons-material/Menu';
 import SearchIcon from '@mui/icons-material/Search';
 import AccountCircle from '@mui/icons-material/AccountCircle';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import MoreIcon from '@mui/icons-material/MoreVert';
 import { CartContext } from './CartContext';
 import { Link } from 'react-router-dom';
+
 const Search = styled('div')(({ theme }) => ({
   position: 'relative',
   borderRadius: theme.shape.borderRadius,
@@ -50,15 +50,16 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
 }));
 
 export default function Header() {
-  const {cartItem} = React.useContext(CartContext)
-   const cartCount = cartItem.reduce(
-    (total,item) =>total+item.quantity,0 );
-  
+  const { cartItem } = React.useContext(CartContext);
+
+  const cartCount = cartItem.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
   const [anchorEl, setAnchorEl] = React.useState(null);
-  const [mobileMoreAnchorEl, setMobileMoreAnchorEl] = React.useState(null);
 
   const isMenuOpen = Boolean(anchorEl);
-  const isMobileMenuOpen = Boolean(mobileMoreAnchorEl);
 
   const handleProfileMenuOpen = (event) => {
     setAnchorEl(event.currentTarget);
@@ -66,15 +67,9 @@ export default function Header() {
 
   const handleMenuClose = () => {
     setAnchorEl(null);
-    setMobileMoreAnchorEl(null);
-  };
-
-  const handleMobileMenuOpen = (event) => {
-    setMobileMoreAnchorEl(event.currentTarget);
   };
 
   const menuId = 'account-menu';
-  const mobileMenuId = 'mobile-menu';
 
   const renderMenu = (
     <Menu
@@ -84,26 +79,15 @@ export default function Header() {
       open={isMenuOpen}
       onClose={handleMenuClose}
     >
-      <MenuItem onClick={handleMenuClose}>Profile</MenuItem>
-      <MenuItem onClick={handleMenuClose}>My account</MenuItem>
-    </Menu>
-  );
-
-  const renderMobileMenu = (
-    <Menu
-      anchorEl={mobileMoreAnchorEl}
-      id={mobileMenuId}
-      keepMounted
-      open={isMobileMenuOpen}
-      onClose={handleMenuClose}
-    >
-      <MenuItem>
-        <ShoppingCartIcon sx={{ mr: 1 }} />
-        Shopping Cart
+      <MenuItem
+        component={Link}
+        to="/login"
+        onClick={handleMenuClose}
+      >
+        Login
       </MenuItem>
 
-      <MenuItem onClick={handleProfileMenuOpen}>
-        <AccountCircle sx={{ mr: 1 }} />
+      <MenuItem onClick={handleMenuClose}>
         Profile
       </MenuItem>
     </Menu>
@@ -111,9 +95,11 @@ export default function Header() {
 
   return (
     <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static"
-      sx={{backgroundColor:'#d32f2f'}}>
-        <Toolbar>
+      <AppBar
+        position="static"
+        sx={{ backgroundColor: '#d32f2f' }}
+      >
+        <Toolbar sx={{ minHeight: '85px !important' }}>
 
           <IconButton
             size="large"
@@ -145,28 +131,25 @@ export default function Header() {
 
           <Box sx={{ flexGrow: 1 }} />
 
-          <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
-          <IconButton
-          color="inherit"
-         component={Link}
-         to="/cart"
-          >
-           <Badge
-               badgeContent={cartCount}
-           sx={{
-             '& .MuiBadge-badge': {
-               backgroundColor: '#171717',
-                 color: '#FFFFFF',
-              },
-             }}
-           >
-         <ShoppingCartIcon />
-         </Badge>
+          <Box sx={{ display: 'flex' }}>
+            <IconButton
+              color="inherit"
+              component={Link}
+              to="/cart"
+            >
+              <Badge
+                badgeContent={cartCount}
+                sx={{
+                  '& .MuiBadge-badge': {
+                    backgroundColor: '#171717',
+                    color: '#FFFFFF',
+                  },
+                }}
+              >
+                <ShoppingCartIcon />
+              </Badge>
+            </IconButton>
 
-          </IconButton>
-       
-           
-           
             <IconButton
               color="inherit"
               onClick={handleProfileMenuOpen}
@@ -175,24 +158,11 @@ export default function Header() {
             >
               <AccountCircle />
             </IconButton>
-
-          </Box>
-
-          <Box sx={{ display: { xs: 'flex', md: 'none' } }}>
-            <IconButton
-              color="inherit"
-              onClick={handleMobileMenuOpen}
-              aria-controls={mobileMenuId}
-              aria-haspopup="true"
-            >
-              <MoreIcon />
-            </IconButton>
           </Box>
 
         </Toolbar>
       </AppBar>
 
-      {renderMobileMenu}
       {renderMenu}
     </Box>
   );

@@ -36,16 +36,17 @@ export default function Products() {
         display: 'grid',
         gridTemplateColumns: {
           xs: 'repeat(2, minmax(0, 1fr))',
-          sm: 'repeat(3, minmax(0, 1fr))',
+          sm: 'repeat(4, minmax(0, 1fr))',
           md: 'repeat(4, minmax(0, 1fr))',
         },
-        gap: { xs: 2, md: 2.5 },
+        gap: { xs: 2, md: 4},
         p: { xs: 2, md: 2 },
         width:'100%',
         maxWidth: 1600,
         mx: 'auto',
-        
+      
       }}
+
     >
       {products.map((product) => {
         const quantity = quantities[product.id] ?? 1;
@@ -66,6 +67,7 @@ export default function Products() {
               '&:hover': {
                 transform: 'translateY(-5px)',
                 boxShadow: 6,
+                
               },
             }}
           >
@@ -74,7 +76,7 @@ export default function Products() {
               image={product.image}
               alt={product.name}
               sx={{
-                height: 220,
+                height: 370,
                 width: '100%',
               }}
             />
